@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Моя оболочка PS4</title>
+<style>
+  body { margin:0; padding:60px; background:#0b1630; color:#fff;
+         font-family:sans-serif; }
+  h1 { font-weight:300; font-size:48px; }
+  .menu { display:flex; flex-wrap:wrap; }
+  .tile { width:260px; height:160px; line-height:160px;
+          margin:0 24px 24px 0; text-align:center; font-size:32px;
+          color:#fff; text-decoration:none; background:#1d3a75;
+          border:4px solid transparent; border-radius:12px; }
+  .tile:hover, .tile:focus { border-color:#fff; background:#2c58ad; }
+</style>
+</head>
+<body>
+  <h1>Моя оболочка <span id="clock"></span></h1>
+  <div class="menu">
+    <a class="tile" href="https://www.youtube.com">YouTube</a>
+    <a class="tile" href="https://www.twitch.tv">Twitch</a>
+    <a class="tile" href="https://www.google.com">Поиск</a>
+    <a class="tile" href="https://ru.wikipedia.org">Википедия</a>
+  </div>
+<script>
+  function tick() {
+    var d = new Date(), m = d.getMinutes();
+    document.getElementById('clock').textContent =
+      '· ' + d.getHours() + ':' + (m < 10 ? '0' : '') + m;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
